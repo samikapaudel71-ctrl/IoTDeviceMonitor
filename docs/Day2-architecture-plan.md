@@ -9,7 +9,6 @@ Build a C# console application for Scenario 2. The required device fields are a 
 Keep the app modular enough to demonstrate OOP, interfaces, collections/generics, persistence, algorithms, and error handling without adding network monitoring, device control, a database, or a complex framework.
 
 ## Proposed folder structure
-
 ```text
 IoTDeviceMonitor/
 ├── IoTDeviceMonitor.sln
@@ -105,10 +104,10 @@ classDiagram
     }
     class Device {
         <<abstract>>
-        +DeviceId string
-        +Name string
-        +IpAddress string
-        +Status DeviceStatus
+        +DeviceId string [readOnly]
+        +Name string [readOnly]
+        +IpAddress string [readOnly]
+        +Status DeviceStatus [readOnly]
         +WithStatus(status) Device
         +GetTypeSummary() string
     }
