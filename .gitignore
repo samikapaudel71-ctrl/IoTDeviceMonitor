@@ -475,3 +475,8 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Include the required audit log only
+!/logs/
+/logs/*
+!/logs/events.txt
