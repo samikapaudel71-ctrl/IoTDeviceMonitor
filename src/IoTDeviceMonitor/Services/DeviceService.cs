@@ -1,3 +1,5 @@
+using System.Net;
+using System.Net.Sockets;
 using IoTDeviceMonitor.Interfaces;
 using IoTDeviceMonitor.Models;
 
@@ -53,10 +55,17 @@ public sealed class DeviceService
     {
         ArgumentNullException.ThrowIfNull(query);
         var term = query.Trim();
+        var normalizedIpv6 = IPAddress.TryParse(term, out var address) &&
+            address.AddressFamily == AddressFamily.InterNetworkV6
+            ? address.ToString()
+            : null;
+
         return _devices.Where(device =>
             device.DeviceId.Contains(term, StringComparison.OrdinalIgnoreCase) ||
             device.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-            device.IpAddress.Contains(term, StringComparison.OrdinalIgnoreCase)).ToList().AsReadOnly();
+            device.IpAddress.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            (normalizedIpv6 is not null && StringComparer.OrdinalIgnoreCase.Equals(device.IpAddress, normalizedIpv6)))
+            .ToList().AsReadOnly();
     }
 
     private void SaveAndLog(List<Device> candidate, string message)
