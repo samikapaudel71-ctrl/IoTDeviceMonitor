@@ -38,6 +38,8 @@ IoTDeviceMonitor/
 │   ├── Repositories/
 │   ├── Services/
 │   └── Sorting/
+├── tests/IoTDeviceMonitor.Tests/
+│   └── IoTDeviceMonitor.Tests.csproj
 └── docs/Day2-architecture-plan.md
 ```
 
@@ -74,6 +76,7 @@ From a terminal in the repository root, run
 
 ```powershell
 dotnet build IoTDeviceMonitor.sln
+dotnet test IoTDeviceMonitor.sln
 dotnet run --project src/IoTDeviceMonitor/IoTDeviceMonitor.csproj
 ```
 
