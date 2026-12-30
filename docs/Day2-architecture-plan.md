@@ -219,7 +219,7 @@ sequenceDiagram
                 alt TXT append fails
                     Logger-->>Service: Throw logging exception
                     Service-->>Menu: Throw InvalidOperationException indicating the save succeeded
-                    Menu-->>User: Confirm save and show audit warning
+                    Menu-->>User: Display error stating save succeeded but audit failed
                 else TXT append succeeds
                     Logger-->>Service: Event appended
                     Service-->>Menu: Return successfully
@@ -230,7 +230,7 @@ sequenceDiagram
     end
 ```
 
-Device construction and duplicate checks throw `ArgumentException` for invalid input. `Register` propagates repository save exceptions to the menu. If the save succeeds and the TXT append fails, `Register` wraps the logging exception in an `InvalidOperationException` that explicitly identifies the saved change and audit failure. The menu handles that case as a warning about the audit entry. Device identity properties remain read-only, and `WithStatus` creates a new instance of the same subtype.
+Device construction and duplicate checks throw `ArgumentException` for invalid input. `Register` propagates repository save exceptions to the menu. If the save succeeds and the TXT append fails, `Register` wraps the logging exception in an `InvalidOperationException` that explicitly identifies the saved change and audit failure. The menu displays the exception message as an error explaining that the save succeeded and the audit entry failed. Device identity properties remain read-only, and `WithStatus` creates a new instance of the same subtype.
 ## Assignment and marking-rubric mapping
 
 | Assignment area | Design support | Work still needed later |
