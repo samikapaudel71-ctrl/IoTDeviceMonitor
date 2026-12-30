@@ -30,7 +30,7 @@ IoTDeviceMonitor/
 └── docs/
 ```
 
-The root `.sln` is the canonical submission solution. The `.slnx` remains as-is. The app and test projects should both be included in the eventual zipped solution. The current `.gitignore` ignores `logs/`; before relying on `logs/events.txt` being tracked or packaged, add an explicit exception or choose an agreed non-ignored location.
+The root `.sln` is the canonical submission solution. The `.slnx` remains as-is. The app and test projects should both be included in the eventual zipped solution. At the Day 2 planning stage, logs/ was ignored. The current .gitignore includes an exception for logs/events.txt.
 
 ## Classes and responsibilities
 
@@ -93,8 +93,8 @@ classDiagram
     }
     class ConsoleMenu {
         +Run() void
-        +ShowDashboard() void
-        +ShowRecentActivity() void
+        -ShowDashboard() void
+        -ShowRecentActivity() void
     }
     class DeviceStatus {
         <<enumeration>>
